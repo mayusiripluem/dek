@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iPhone Eco-Recycle Challenge</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Anuphan', 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top, #0f172a 0%, #020617 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        /* Custom Premium Glassmorphism */
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        /* iOS-style Screen Glow */
+        .iphone-glow {
+            box-shadow: 0 25px 50px -12px rgba(16, 185, 129, 0.25);
+        }
+        /* Pulse Animation for Targets */
+        @keyframes target-pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.15); opacity: 1; }
+        }
+        .pulse-target {
+            animation: target-pulse 1.5s infinite ease-in-out;
+        }
+        /* Hide scrollbars but keep functionality */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-start p-4 md:p-6 text-slate-100 select-none">
+
+    <header class="text-center mb-8 max-w-2xl">
+        <span class="px-4 py-1.5 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-semibold uppercase tracking-wider border border-emerald-500/20">
+            iPhone Eco Sorter Edition 📱
+        </span>
+        <h1 class="text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-blue-400 mt-3 drop-shadow">
+            เกมเด็กเก็บขยะรักษ์โลก
+        </h1>
+        <p class="text-xs md:text-sm text-slate-400 mt-2">
+            ท้าทายความเร็วและทักษะสมอง! บังคับผู้พิทักษ์โลกเพื่อ **เก็บขยะรีไซเคิลเท่านั้น** และหลบหลีกขยะประเภทอื่นที่คอยหลอกลวงคุณบนสมาร์ทโฟนสุดล้ำ
+        </p>
+    </header>
+
+    <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-start justify-center">
+
+        <!-- LEFT SIDE: Recycling Guide & Mission Control -->
+        <div class="lg:col-span-4 space-y-6 order-2 lg:order-1">
+            
+            <!-- Target List / Recycling Manual -->
+            <div class="glass-panel p-6 rounded-3xl shadow-xl">
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="text-2xl">♻️</span>
+                    <h2 class="text-lg font-bold text-emerald-400">ขยะที่ต้องเก็บ (รีไซเคิล)</h2>
+                </div>
+                <p class="text-xs text-slate-300 mb-4">
+                    ให้บังคับตัวละครวิ่งเข้าหาและเก็บขยะรีไซเคิลเหล่านี้ เพื่อทำคะแนนสูงสุด:
+                </p>
+
+                <div class="grid grid-cols-2 gap-3 mb-6">
+                    <div class="bg-blue-500/10 border border-blue-500/30 rounded-2xl p-3 flex flex-col items-center text-center">
+                        <span class="text-3xl mb-1">🍾</span>
+                        <span class="text-xs font-semibold text-blue-300">ขวดพลาสติก</span>
+                    </div>
+                    <div class="bg-blue-500/10 border border-blue-500/30 rounded-2xl p-3 flex flex-col items-center text-center">
+                        <span class="text-3xl mb-1">🥫</span>
+                        <span class="text-xs font-semibold text-blue-300">กระป๋องน้ำอัดลม</span>
+                    </div>
+                    <div class="bg-blue-500/10 border border-blue-500/30 rounded-2xl p-3 flex flex-col items-center text-center">
+                        <span class="text-3xl mb-1">📦</span>
+                        <span class="text-xs font-semibold text-blue-300">กล่องกระดาษ</span>
+                    </div>
+                    <div class="bg-blue-500/10 border border-blue-500/30 rounded-2xl p-3 flex flex-col items-center text-center">
+                        <span class="text-3xl mb-1">🥛</span>
+                        <span class="text-xs font-semibold text-blue-300">ขวดแก้วใส</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 mb-3 pt-3 border-t border-slate-700/50">
+                    <span class="text-2xl">⚠️</span>
+                    <h2 class="text-sm font-bold text-red-400">ขยะห้ามเก็บ (ขยะตัวหลอก)</h2>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    หากชนขยะเหล่านี้ เช่น เศษอาหาร <span class="text-emerald-400 font-bold">🍎 🐟</span>, ขยะทั่วไป <span class="text-slate-400 font-bold">🛍️ 🧻</span>, ขยะอันตราย <span class="text-red-400 font-bold">🔋 💡</span> พลังชีวิตจะลดลงทันที!
+                </p>
+            </div>
+
+            <!-- Modern Instructions Guide -->
+            <div class="glass-panel p-5 rounded-3xl shadow-xl text-xs space-y-3">
+                <h3 class="font-bold text-slate-200 flex items-center gap-1.5">
+                    🎮 วิธีการควบคุม:
+                </h3>
+                <div class="space-y-1.5 text-slate-400">
+                    <p class="flex items-center gap-2">
+                        <span class="px-2 py-1 bg-slate-800 rounded text-amber-400 font-mono font-bold">▲ ▼ ◄ ►</span>
+                        หรือ <span class="px-2 py-1 bg-slate-800 rounded text-amber-400 font-mono font-bold">W A S D</span> บนคีย์บอร์ด
+                    </p>
+                    <p class="flex items-center gap-2">
+                        <span class="px-2 py-1 bg-slate-800 rounded text-emerald-400 font-semibold">Touch</span>
+                        ปัดนิ้ว (Swipe) บนหน้าจอเกม หรือแตะปุ่มควบคุมบนมือถือด้านล่าง
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MIDDLE: iPhone 15 Pro Simulator Frame -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center order-1 lg:order-2">
+            
+            <!-- Real iPhone 15 Pro look Container -->
+            <div class="relative w-[360px] h-[740px] bg-zinc-900 rounded-[55px] p-[12px] shadow-2xl border-4 border-zinc-800 iphone-glow flex flex-col justify-between overflow-hidden">
+                
+                <!-- Screen Glass Rim Glow & Camera Notch (Dynamic Island) -->
+                <div class="absolute top-[22px] left-1/2 -translate-x-1/2 w-[110px] h-[30px] bg-black rounded-full z-50 flex items-center justify-between px-2.5 overflow-hidden transition-all duration-300" id="dynamic-island">
+                    <div class="w-3.5 h-3.5 bg-zinc-900 rounded-full border border-zinc-800 flex items-center justify-center">
+                        <div class="w-1.5 h-1.5 bg-blue-900/60 rounded-full"></div>
+                    </div>
+                    <span id="island-message" class="text-[9px] text-emerald-400 font-semibold hidden truncate max-w-[80px]">♻️ +10 PTS</span>
+                    <div class="w-3 h-3 bg-zinc-900 rounded-full"></div>
+                </div>
+
+                <!-- Simulating iPhone Status Bar (Top) -->
+                <div class="w-full flex justify-between items-center px-6 pt-3 text-[11px] font-bold text-white z-40 select-none">
+                    <span id="iphone-time">09:41</span>
+                    <div class="flex items-center gap-1.5">
+                        <span>📶</span>
+                        <span>5G</span>
+                        <div class="w-5 h-2.5 border border-white/60 rounded-sm p-0.5 flex items-center">
+                            <div class="h-full w-4/5 bg-white rounded-2xs"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- iPhone Main Internal Display Content -->
+                <div class="relative flex-1 bg-slate-950 rounded-[44px] overflow-hidden my-2 border border-slate-900 flex flex-col justify-between">
+                    
+                    <!-- 1. HOME APP SCREEN -->
+                    <div id="screen-home" class="flex flex-col h-full justify-between items-center text-center p-6 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900">
+                        <div class="mt-8 flex flex-col items-center">
+                            <!-- Premium animated graphic -->
+                            <div class="relative w-24 h-24 bg-gradient-to-tr from-emerald-500 to-teal-400 rounded-3xl flex items-center justify-center shadow-lg shadow-emerald-500/20 mb-4">
+                                <span class="text-5xl animate-bounce">👦</span>
+                                <span class="absolute -bottom-1 -right-1 text-3xl">♻️</span>
+                            </div>
+                            <h2 class="text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-300 tracking-tight">Eco-Recycle</h2>
+                            <p class="text-xs text-slate-400 mt-2 px-4 leading-relaxed">
+                                สวมบทบาทเป็นผู้พิทักษ์โลกรุ่นจิ๋ว ค้นหาและแยกเก็บเฉพาะวัตถุขยะรีไซเคิลสีน้ำเงิน!
+                            </p>
+                        </div>
+
+                        <!-- Character Type Selector (Sleek iOS Style Pill Toggle) -->
+                        <div class="w-full max-w-[240px] bg-slate-900/80 p-1 rounded-2xl border border-slate-800 flex justify-between gap-1">
+                            <button id="select-kid-btn" class="flex-1 py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 shadow transition duration-200">
+                                👦 เด็กเก็บขยะ
+                            </button>
+                            <button id="select-snake-btn" class="flex-1 py-2 text-xs font-bold rounded-xl text-slate-400 hover:text-slate-100 transition duration-200">
+                                🐍 เจ้างูรักษ์โลก
+                            </button>
+                        </div>
+
+                        <div class="w-full space-y-3 pb-4">
+                            <button id="btn-start-game" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-4 px-6 rounded-2xl text-sm shadow-lg shadow-emerald-500/20 active:scale-[0.98] transition">
+                                เริ่มเล่นเกมเลย 🚀
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2. GAMEPLAY ACTIVE SCREEN -->
+                    <div id="screen-game" class="hidden flex-col h-full justify-between relative bg-slate-950">
+                        <!-- Top Floating Stats HUD -->
+                        <div class="absolute top-8 left-4 right-4 z-20 flex justify-between items-center">
+                            <!-- Lives widget -->
+                            <div class="bg-black/50 backdrop-blur px-3 py-1.5 rounded-full border border-white/10 flex items-center gap-1">
+                                <span id="game-lives" class="text-xs tracking-wider">❤️❤️❤️</span>
+                            </div>
+                            <!-- Score widget -->
+                            <div class="bg-black/50 backdrop-blur px-4 py-1.5 rounded-full border border-white/10 text-xs font-bold text-emerald-400">
+                                คะแนน: <span id="game-score" class="text-slate-100">0</span>
+                            </div>
+                        </div>
+
+                        <!-- Main Screen Canvas Wrapper -->
+                        <div class="relative w-full h-[380px] bg-slate-900/40 mt-16 flex items-center justify-center">
+                            <!-- Grid background for high precision separation feeling -->
+                            <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:20px_20px] opacity-25"></div>
+                            
+                            <!-- Game Canvas (Responsive scaled on screen) -->
+                            <canvas id="game-canvas" class="block rounded-2xl relative z-10" width="320" height="360"></canvas>
+                            
+                            <!-- Dynamic Education Screen Popups -->
+                            <div id="game-toast" class="absolute bottom-4 left-4 right-4 bg-slate-900/95 border border-slate-800 rounded-2xl p-3 shadow-xl flex-col gap-1 text-center hidden z-30 transition-all duration-300">
+                                <span id="toast-title" class="font-bold text-xs"></span>
+                                <span id="toast-desc" class="text-[10px] text-slate-400 leading-tight mt-0.5"></span>
+                            </div>
+                        </div>
+
+                        <!-- Swipe Guide / Target Instruction Bar -->
+                        <div class="bg-slate-900/90 border-t border-slate-800/80 p-3 flex justify-between items-center px-5 mb-4">
+                            <span class="text-[10px] text-slate-400 uppercase tracking-wider">ภารกิจหลัก</span>
+                            <div class="flex items-center gap-1.5 bg-blue-500/15 px-3 py-1 rounded-full border border-blue-500/30">
+                                <span class="text-xs">🔵</span>
+                                <span class="text-xs font-bold text-blue-400">เก็บขยะรีไซเคิลเท่านั้น</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. GAME OVER SUMMARY SCREEN -->
+                    <div id="screen-gameover" class="hidden flex-col h-full justify-between items-center text-center p-6 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
+                        <div class="mt-8">
+                            <span class="text-5xl">🏁</span>
+                            <h3 class="font-black text-xl text-red-400 mt-2">จบการเก็บขยะรอบนี้</h3>
+                            <p class="text-xs text-slate-400 mt-1">ขอบคุณที่ช่วยลดขยะบนโลกใบนี้!</p>
+                        </div>
+
+                        <!-- Performance & Stats breakdown -->
+                        <div class="w-full bg-slate-900/80 border border-slate-800 p-4 rounded-2xl space-y-2">
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-slate-400 text-xs">คะแนนที่ทำได้:</span>
+                                <span id="gameover-score" class="font-extrabold text-lg text-emerald-400">0</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-slate-400 text-xs">คะแนนสูงสุดเดิม:</span>
+                                <span id="gameover-high-score" class="font-bold text-slate-300">0</span>
+                            </div>
+                            
+                            <!-- Detailed Breakdown summary -->
+                            <div class="border-t border-slate-800 pt-2.5 mt-2">
+                                <p class="text-[10px] text-left text-slate-400 font-bold mb-1.5">ขยะรีไซเคิลที่กู้คืนสำเร็จ:</p>
+                                <div class="grid grid-cols-2 gap-1.5 text-[10px] text-left" id="gameover-recycle-breakdown">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="w-full space-y-2 pb-2">
+                            <button id="btn-restart" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-3.5 px-4 rounded-xl text-xs active:scale-95 transition">
+                                คัดแยกใหม่อีกครั้ง 🔄
+                            </button>
+                            <button id="btn-back-home" class="w-full bg-slate-900 text-slate-300 font-medium py-2 px-4 rounded-xl text-[10px] hover:text-white transition">
+                                กลับหน้าแรก
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Bottom virtual controls (Modern Round D-pad style) -->
+                <div class="w-full flex flex-col items-center gap-2 pb-2 z-30 select-none">
+                    
+                    <!-- iPhone Virtual Keys / Controller D-Pad -->
+                    <div class="flex flex-col items-center justify-center">
+                        <button id="dpad-up" class="w-10 h-10 bg-slate-800/80 active:bg-slate-700 active:scale-95 text-slate-300 rounded-full flex items-center justify-center shadow-lg border border-slate-700/50 mb-1">
+                            <span class="text-sm">▲</span>
+                        </button>
+                        <div class="flex gap-8">
+                            <button id="dpad-left" class="w-10 h-10 bg-slate-800/80 active:bg-slate-700 active:scale-95 text-slate-300 rounded-full flex items-center justify-center shadow-lg border border-slate-700/50">
+                                <span class="text-sm">◄</span>
+                            </button>
+                            <button id="dpad-right" class="w-10 h-10 bg-slate-800/80 active:bg-slate-700 active:scale-95 text-slate-300 rounded-full flex items-center justify-center shadow-lg border border-slate-700/50">
+                                <span class="text-sm">►</span>
+                            </button>
+                        </div>
+                        <button id="dpad-down" class="w-10 h-10 bg-slate-800/80 active:bg-slate-700 active:scale-95 text-slate-300 rounded-full flex items-center justify-center shadow-lg border border-slate-700/50 mt-1">
+                            <span class="text-sm">▼</span>
+                        </button>
+                    </div>
+
+                    <!-- Apple iOS Home Indicator Bar -->
+                    <div class="w-32 h-1 bg-white/40 rounded-full mt-2"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE: Leaderboard & Modern Eco Stats -->
+        <div class="lg:col-span-3 flex flex-col gap-6 order-3">
+            
+            <!-- Global Dashboard Stats Card -->
+            <div class="glass-panel p-6 rounded-3xl shadow-xl">
+                <h2 class="text-md font-bold text-emerald-400 mb-4 flex items-center gap-2">
+                    🏆 แผงสถิตินักกู้ขยะ
+                </h2>
+                
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center bg-slate-950/60 p-3 rounded-2xl border border-slate-800">
+                        <span class="text-xs text-slate-400">คะแนนสูงสุด (Best Record)</span>
+                        <span id="best-score-display" class="font-extrabold text-amber-400 text-lg">0</span>
+                    </div>
+
+                    <div class="p-3 bg-slate-950/60 rounded-2xl border border-slate-800">
+                        <h4 class="text-xs font-bold text-slate-300 mb-3">ขยะรีไซเคิลที่กู้ชีพได้ (สะสม):</h4>
+                        
+                        <div class="space-y-2 text-xs">
+                            <div class="flex justify-between items-center bg-slate-900/50 p-2 rounded-xl border border-slate-800">
+                                <span class="flex items-center gap-1.5">🍾 <span class="text-slate-400">ขวดพลาสติก:</span></span>
+                                <span id="accumulated-bottle" class="font-bold text-blue-400">0</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-slate-900/50 p-2 rounded-xl border border-slate-800">
+                                <span class="flex items-center gap-1.5">🥫 <span class="text-slate-400">กระป๋อง:</span></span>
+                                <span id="accumulated-can" class="font-bold text-blue-400">0</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-slate-900/50 p-2 rounded-xl border border-slate-800">
+                                <span class="flex items-center gap-1.5">📦 <span class="text-slate-400">กระดาษ:</span></span>
+                                <span id="accumulated-box" class="font-bold text-blue-400">0</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-slate-900/50 p-2 rounded-xl border border-slate-800">
+                                <span class="flex items-center gap-1.5">🥛 <span class="text-slate-400">ขวดแก้ว:</span></span>
+                                <span id="accumulated-glass" class="font-bold text-blue-400">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="btn-reset-stats-trigger" class="mt-4 w-full text-center text-[10px] text-slate-500 hover:text-red-400 transition underline cursor-pointer">
+                    รีเซ็ตสถิติข้อมูลสะสมทั้งหมด
+                </button>
+            </div>
+
+            <!-- Eco Fact Card -->
+            <div class="bg-gradient-to-br from-emerald-950/40 to-slate-900 p-6 rounded-3xl border border-emerald-500/20 shadow-xl">
+                <span class="text-[10px] font-extrabold text-emerald-400 uppercase tracking-widest block mb-1">Did you know?</span>
+                <h3 class="text-xs font-bold text-white mb-2">รู้หรือไม่เกี่ยวกับการรีไซเคิล? 💡</h3>
+                <p id="eco-fact-text" class="text-xs text-slate-300 leading-relaxed italic">
+                    "ขวดแก้วสามารถนำไปรีไซเคิลหลอมละลายกลับมาเป่าเป็นขวดใหม่ได้ไม่จำกัดจำนวนครั้ง โดยไม่สูญเสียคุณสมบัติเลย!"
+                </p>
+                <button id="btn-next-fact" class="mt-3 text-[10px] text-emerald-400 hover:text-emerald-300 font-bold flex items-center gap-1 underline cursor-pointer">
+                    อ่านเรื่องถัดไป ➔
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CUSTOM DIALOG MODAL (Safety first, no alerts allowed) -->
+    <div id="confirm-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[100] hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 max-w-sm w-full shadow-2xl space-y-4">
+            <div class="flex items-center gap-3 text-amber-400">
+                <span class="text-3xl">⚠️</span>
+                <h3 class="font-bold text-base text-slate-100">ล้างข้อมูลสถิติประวัติ?</h3>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">
+                การดำเนินการนี้จะล้างประวัติคะแนนสูงสุดและจำนวนขยะรีไซเคิลทั้งหมดที่คุณเคยช่วยบันทึกไว้ในบราวเซอร์ของคุณออกทั้งหมด ต้องการดำเนินการต่อหรือไม่?
+            </p>
+            <div class="flex justify-end gap-3 text-xs">
+                <button id="btn-confirm-cancel" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-xl text-slate-300 transition">
+                    ยกเลิก
+                </button>
+                <button id="btn-confirm-accept" class="px-4 py-2 bg-red-600 hover:bg-red-500 rounded-xl text-white font-bold transition">
+                    ยืนยันล้างข้อมูล
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Retro Web Audio Synthesizer to output pure retro sound effects
+        class SoundFX {
+            constructor() {
+                this.ctx = null;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            // High pitch chime for successful recycle item eat
+            playSuccess() {
+                this.init();
+                if (!this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                // Double chime note effect
+                osc.frequency.setValueAtTime(523.25, this.ctx.currentTime); // C5
+                osc.frequency.setValueAtTime(659.25, this.ctx.currentTime + 0.08); // E5
+                osc.frequency.setValueAtTime(783.99, this.ctx.currentTime + 0.16); // G5
+                gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.35);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.35);
+            }
+
+            // Low heavy vibration sound for wrong waste category
+            playWrong() {
+                this.init();
+                if (!this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(140, this.ctx.currentTime);
+                osc.frequency.linearRampToValueAtTime(80, this.ctx.currentTime + 0.25);
+                gain.gain.setValueAtTime(0.12, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.3);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.3);
+            }
+
+            // Sad drop melody when game over is hit
+            playGameOver() {
+                this.init();
+                if (!this.ctx) return;
+                const playTone = (freq, start, duration) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.value = freq;
+                    gain.gain.setValueAtTime(0.06, start);
+                    gain.gain.exponentialRampToValueAtTime(0.001, start + duration - 0.01);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(start);
+                    osc.stop(start + duration);
+                };
+                const now = this.ctx.currentTime;
+                playTone(392, now, 0.15);       // G4
+                playTone(329, now + 0.18, 0.15);  // E4
+                playTone(261.63, now + 0.36, 0.3); // C4
+            }
+
+            playClick() {
+                this.init();
+                if (!this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(800, this.ctx.currentTime);
+                gain.gain.setValueAtTime(0.02, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.05);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.05);
+            }
+        }
+
+        const sound = new SoundFX();
+
+        // Green Facts
+        const ECO_FACTS = [
+            "ขวดพลาสติก PET 1 ใบ สามารถนำมารีไซเคิลเป็นเส้นใยพรม หรือกระเป๋าเป้ที่ทนทานได้เป็นอย่างดี",
+            "การคัดแยกเศษกระดาษ ลังกระดาษออกจากอาหารเปียก จะช่วยป้องกันการปนเปื้อน จนทำให้กระดาษเสียโอกาสรีไซเคิล",
+            "กระป๋องอลูมิเนียมหลอมใหม่ประหยัดพลังงานได้ถึง 95% เมื่อเทียบกับการทำอลูมิเนียมชิ้นใหม่จากแร่อลูมินา",
+            "เศษอาหารที่หมักหมมปนกับขยะกระดาษและพลาสติกทำให้เกิดก๊าซเรือนกระจกที่เป็นอันตรายต่อชั้นบรรยากาศ",
+            "ขวดแก้วสามารถนำไปบด คัดแยกสี หลอมใหม่และนำมาทำเป็นผลิตภัณฑ์ขวดแก้วใบใหม่ได้นับร้อยนับพันครั้ง"
+        ];
+        let currentFactIndex = 0;
+
+        // TARGET TO COLLECT: ONLY RECYCLABLE
+        const RECYCLABLE_ITEMS = [
+            { id: 'bottle', name: 'ขวดพลาสติก', emoji: '🍾' },
+            { id: 'can', name: 'กระป๋องอลู', emoji: '🥫' },
+            { id: 'box', name: 'กล่องกระดาษ', emoji: '📦' },
+            { id: 'glass', name: 'ขวดแก้วใส', emoji: '🥛' }
+        ];
+
+        // OBSTACLES / TRAPS (ขยะตัวหลอก)
+        const OBSTACLE_ITEMS = [
+            { id: 'apple', name: 'เศษแอปเปิ้ล', emoji: '🍎', category: 'organic' },
+            { id: 'fish', name: 'เศษก้างปลา', emoji: '🐟', category: 'organic' },
+            { id: 'battery', name: 'ถ่านไฟฉาย', emoji: '🔋', category: 'hazardous' },
+            { id: 'light', name: 'หลอดไฟเสีย', emoji: '💡', category: 'hazardous' },
+            { id: 'bag', name: 'ถุงพลาสติกเปื้อน', emoji: '🛍️', category: 'general' },
+            { id: 'tissue', name: 'ทิชชู่เปื้อนเศษอาหาร', emoji: '🧻', category: 'general' }
+        ];
+
+        // State Management
+        let canvas, ctx;
+        let gridPixelSize = 20; // Expanded for high-fidelity sizing
+        let boardWidth, boardHeight;
+
+        let snake = [];
+        let snakeDirection = 'RIGHT';
+        let nextDirection = 'RIGHT';
+        let gameSpeed = 150;
+        let gameIntervalId = null;
+        
+        let lives = 3;
+        let score = 0;
+        let highScore = 0;
+
+        let characterType = 'kid'; // 'kid' or 'snake'
+
+        // Active game elements coordinates
+        let activeRecyclableItem = null; // Correct Target
+        let activeDeceptionItems = []; // Distractions/Obstacles
+
+        // Statistics
+        let currentRunRecycleStats = { bottle: 0, can: 0, box: 0, glass: 0 };
+        let accumulatedRecycleStats = { bottle: 0, can: 0, box: 0, glass: 0 };
+
+        // Grab UI DOM Elements
+        const screenHome = document.getElementById('screen-home');
+        const screenGame = document.getElementById('screen-game');
+        const screenGameOver = document.getElementById('screen-gameover');
+        const gameLivesDisplay = document.getElementById('game-lives');
+        const gameScoreDisplay = document.getElementById('game-score');
+        const toastEl = document.getElementById('game-toast');
+        const toastTitle = document.getElementById('toast-title');
+        const toastDesc = document.getElementById('toast-desc');
+        const dynamicIsland = document.getElementById('dynamic-island');
+        const islandMessage = document.getElementById('island-message');
+
+        const bestScoreDisplay = document.getElementById('best-score-display');
+        const accBottleEl = document.getElementById('accumulated-bottle');
+        const accCanEl = document.getElementById('accumulated-can');
+        const accBoxEl = document.getElementById('accumulated-box');
+        const accGlassEl = document.getElementById('accumulated-glass');
+        const ecoFactText = document.getElementById('eco-fact-text');
+        
+        const gameoverScore = document.getElementById('gameover-score');
+        const gameoverHighScore = document.getElementById('gameover-high-score');
+        const gameoverRecycleBreakdown = document.getElementById('gameover-recycle-breakdown');
+
+        const selectKidBtn = document.getElementById('select-kid-btn');
+        const selectSnakeBtn = document.getElementById('select-snake-btn');
+
+        const confirmModal = document.getElementById('confirm-modal');
+        const btnResetStatsTrigger = document.getElementById('btn-reset-stats-trigger');
+        const btnConfirmCancel = document.getElementById('btn-confirm-cancel');
+        const btnConfirmAccept = document.getElementById('btn-confirm-accept');
+
+        // Document Onload Start Setup
+        window.onload = function() {
+            canvas = document.getElementById('game-canvas');
+            ctx = canvas.getContext('2d');
+            boardWidth = canvas.width / gridPixelSize;   // 16 blocks wide
+            boardHeight = canvas.height / gridPixelSize; // 18 blocks high
+
+            // Load and render stats
+            loadStatsFromStorage();
+            updateStatsUI();
+
+            // Set dynamic simulator clock time
+            updateSimulatedClock();
+            setInterval(updateSimulatedClock, 60000);
+
+            // Bind Event Listeners
+            document.getElementById('btn-start-game').onclick = () => { sound.playClick(); startGame(); };
+            document.getElementById('btn-restart').onclick = () => { sound.playClick(); startGame(); };
+            document.getElementById('btn-back-home').onclick = () => { sound.playClick(); showHomeScreen(); };
+            document.getElementById('btn-next-fact').onclick = showNextFact;
+
+            selectKidBtn.onclick = () => { selectCharacter('kid'); };
+            selectSnakeBtn.onclick = () => { selectCharacter('snake'); };
+
+            // Control Modals
+            btnResetStatsTrigger.onclick = () => { sound.playClick(); confirmModal.classList.remove('hidden'); };
+            btnConfirmCancel.onclick = () => { sound.playClick(); confirmModal.classList.add('hidden'); };
+            btnConfirmAccept.onclick = () => { resetAccumulatedStats(); confirmModal.classList.add('hidden'); };
+
+            setupControls();
+        };
+
+        function updateSimulatedClock() {
+            const timeEl = document.getElementById('iphone-time');
+            const now = new Date();
+            let hours = now.getHours().toString().padStart(2, '0');
+            let minutes = now.getMinutes().toString().padStart(2, '0');
+            timeEl.innerText = `${hours}:${minutes}`;
+        }
+
+        function selectCharacter(type) {
+            sound.playClick();
+            characterType = type;
+            if (type === 'kid') {
+                selectKidBtn.className = "flex-1 py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 shadow transition duration-200";
+                selectSnakeBtn.className = "flex-1 py-2 text-xs font-bold rounded-xl text-slate-400 hover:text-slate-100 transition duration-200";
+            } else {
+                selectSnakeBtn.className = "flex-1 py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 shadow transition duration-200";
+                selectKidBtn.className = "flex-1 py-2 text-xs font-bold rounded-xl text-slate-400 hover:text-slate-100 transition duration-200";
+            }
+        }
+
+        // Expand Dynamic Island for feedback
+        function triggerDynamicIsland(text, isError = false) {
+            islandMessage.innerText = text;
+            islandMessage.className = `text-[9px] font-bold truncate transition-all duration-150 ${isError ? 'text-red-400' : 'text-emerald-400'}`;
+            
+            // Transform shape to accommodate notification
+            dynamicIsland.style.width = '180px';
+            dynamicIsland.style.borderRadius = '24px';
+            
+            setTimeout(() => {
+                islandMessage.classList.remove('hidden');
+            }, 100);
+
+            setTimeout(() => {
+                islandMessage.classList.add('hidden');
+                dynamicIsland.style.width = '110px';
+                dynamicIsland.style.borderRadius = '9999px';
+            }, 2500);
+        }
+
+        // Config gesture swipes & D-pad
+        function setupControls() {
+            // Keyboard controls
+            document.addEventListener('keydown', function(e) {
+                switch(e.key) {
+                    case 'ArrowUp':
+                    case 'w':
+                    case 'W':
+                        changeDirection('UP');
+                        break;
+                    case 'ArrowDown':
+                    case 's':
+                    case 'S':
+                        changeDirection('DOWN');
+                        break;
+                    case 'ArrowLeft':
+                    case 'a':
+                    case 'A':
+                        changeDirection('LEFT');
+                        break;
+                    case 'ArrowRight':
+                    case 'd':
+                    case 'D':
+                        changeDirection('RIGHT');
+                        break;
+                }
+            });
+
+            // Virtual iOS Buttons
+            document.getElementById('dpad-up').onclick = () => { changeDirection('UP'); };
+            document.getElementById('dpad-down').onclick = () => { changeDirection('DOWN'); };
+            document.getElementById('dpad-left').onclick = () => { changeDirection('LEFT'); };
+            document.getElementById('dpad-right').onclick = () => { changeDirection('RIGHT'); };
+
+            // Touch Swipe Gestures mapping directly on Canvas
+            let touchStartX = 0;
+            let touchStartY = 0;
+            
+            const gameArea = document.getElementById('game-canvas');
+            
+            gameArea.addEventListener('touchstart', function(e) {
+                touchStartX = e.changedTouches[0].screenX;
+                touchStartY = e.changedTouches[0].screenY;
+            }, { passive: true });
+
+            gameArea.addEventListener('touchend', function(e) {
+                const touchEndX = e.changedTouches[0].screenX;
+                const touchEndY = e.changedTouches[0].screenY;
+                
+                const diffX = touchEndX - touchStartX;
+                const diffY = touchEndY - touchStartY;
+                
+                // Determine direction based on largest movement delta
+                if (Math.abs(diffX) > Math.abs(diffY)) {
+                    if (diffX > 30) {
+                        changeDirection('RIGHT');
+                    } else if (diffX < -30) {
+                        changeDirection('LEFT');
+                    }
+                } else {
+                    if (diffY > 30) {
+                        changeDirection('DOWN');
+                    } else if (diffY < -30) {
+                        changeDirection('UP');
+                    }
+                }
+            }, { passive: true });
+        }
+
+        function changeDirection(dir) {
+            if (dir === 'UP' && snakeDirection !== 'DOWN') nextDirection = 'UP';
+            if (dir === 'DOWN' && snakeDirection !== 'UP') nextDirection = 'DOWN';
+            if (dir === 'LEFT' && snakeDirection !== 'RIGHT') nextDirection = 'LEFT';
+            if (dir === 'RIGHT' && snakeDirection !== 'LEFT') nextDirection = 'RIGHT';
+            sound.playClick();
+        }
+
+        // Core Gameplay loop controls
+        function startGame() {
+            screenHome.style.display = 'none';
+            screenGameOver.style.display = 'none';
+            screenGame.style.display = 'flex';
+
+            lives = 3;
+            score = 0;
+            gameSpeed = 155;
+            snakeDirection = 'RIGHT';
+            nextDirection = 'RIGHT';
+            currentRunRecycleStats = { bottle: 0, can: 0, box: 0, glass: 0 };
+
+            // Build initial player coordinates at center grid
+            snake = [
+                { x: 8, y: 9 },
+                { x: 7, y: 9 },
+                { x: 6, y: 9 }
+            ];
+
+            updateHUD();
+            spawnNewSetOfItems();
+
+            if (gameIntervalId) clearInterval(gameIntervalId);
+            gameIntervalId = setInterval(gameLoop, gameSpeed);
+        }
+
+        function showHomeScreen() {
+            screenGameOver.style.display = 'none';
+            screenGame.style.display = 'none';
+            screenHome.style.display = 'flex';
+        }
+
+        // Generates exactly 1 target recycle waste and 3-4 obstacles
+        function spawnNewSetOfItems() {
+            // 1. SELECT ONE CORRECT RECYCLABLE TARGET
+            const chosenRecycleModel = RECYCLABLE_ITEMS[Math.floor(Math.random() * RECYCLABLE_ITEMS.length)];
+            
+            // Assign unique coordinates for target
+            let targetCoords = getRandomEmptyCoords();
+            activeRecyclableItem = {
+                x: targetCoords.x,
+                y: targetCoords.y,
+                details: chosenRecycleModel
+            };
+
+            // 2. CHOOSE 3 DISTINCT INCORRECT OBSTACLES (DECEPTIONS)
+            activeDeceptionItems = [];
+            let pool = [...OBSTACLE_ITEMS];
+            
+            // Select 3 random deceptions to act as obstacles
+            for (let i = 0; i < 3; i++) {
+                if (pool.length === 0) break;
+                const randIndex = Math.floor(Math.random() * pool.length);
+                const chosenObstacle = pool.splice(randIndex, 1)[0];
+                
+                let obstCoords = getRandomEmptyCoords();
+                activeDeceptionItems.push({
+                    x: obstCoords.x,
+                    y: obstCoords.y,
+                    details: chosenObstacle
+                });
+            }
+        }
+
+        // Search for grid slot unoccupied by snake or other spawned objects
+        function getRandomEmptyCoords() {
+            let searching = true;
+            let rx = 0, ry = 0;
+            
+            while (searching) {
+                rx = Math.floor(Math.random() * boardWidth);
+                ry = Math.floor(Math.random() * boardHeight);
+
+                // Avoid player body
+                const hitsSnake = snake.some(segment => segment.x === rx && segment.y === ry);
+                
+                // Avoid active target
+                const hitsTarget = activeRecyclableItem && activeRecyclableItem.x === rx && activeRecyclableItem.y === ry;
+                
+                // Avoid current deceptions
+                const hitsDeception = activeDeceptionItems.some(item => item.x === rx && item.y === ry);
+
+                if (!hitsSnake && !hitsTarget && !hitsDeception) {
+                    searching = false;
+                }
+            }
+            return { x: rx, y: ry };
+        }
+
+        // Game clock logic tick
+        function gameLoop() {
+            snakeDirection = nextDirection;
+
+            let headX = snake[0].x;
+            let headY = snake[0].y;
+
+            if (snakeDirection === 'UP') headY--;
+            if (snakeDirection === 'DOWN') headY++;
+            if (snakeDirection === 'LEFT') headX--;
+            if (snakeDirection === 'RIGHT') headX++;
+
+            // Collision: Check screen margins
+            if (headX < 0 || headX >= boardWidth || headY < 0 || headY >= boardHeight) {
+                processHitDamage("ชนกำแพงขอบหน้าจอ!");
+                return;
+            }
+
+            // Collision: Self body crash
+            for (let i = 0; i < snake.length; i++) {
+                if (snake[i].x === headX && snake[i].y === headY) {
+                    processHitDamage(characterType === 'kid' ? "ชนรถพ่วงเก็บขยะด้านหลัง!" : "งูกัดหางตัวเอง!");
+                    return;
+                }
+            }
+
+            // Shift snake segments coordinates forward
+            const newHead = { x: headX, y: headY };
+            snake.unshift(newHead);
+
+            // Check if head landed on any items
+            let hitTarget = (activeRecyclableItem.x === headX && activeRecyclableItem.y === headY);
+            let hitObstacleIndex = activeDeceptionItems.findIndex(item => item.x === headX && item.y === headY);
+
+            if (hitTarget) {
+                // SUCCESS - Eaten correct recycle waste
+                sound.playSuccess();
+                score += 10;
+                
+                // Record local and master stats
+                const itemType = activeRecyclableItem.details.id;
+                currentRunRecycleStats[itemType]++;
+                accumulatedRecycleStats[itemType]++;
+                saveStatsToStorage();
+                updateStatsUI();
+
+                // Dynamic feedback
+                triggerDynamicIsland("♻️ +10 PTS");
+                showEducationalNotification(
+                    `✨ คัดแยกได้ถูกต้อง! +10 คะแนน`,
+                    `"${activeRecyclableItem.details.emoji} ${activeRecyclableItem.details.name}" สามารถรีไซเคิลและลดขยะล้นโลกได้`
+                );
+
+                // Speed up game gradually
+                if (gameSpeed > 75) {
+                    gameSpeed -= 3;
+                    clearInterval(gameIntervalId);
+                    gameIntervalId = setInterval(gameLoop, gameSpeed);
+                }
+
+                // Spawn new wave
+                spawnNewSetOfItems();
+
+            } else if (hitObstacleIndex !== -1) {
+                // FAILURE - Ate distracting incorrect waste
+                sound.playWrong();
+                lives--;
+                score = Math.max(0, score - 5);
+                
+                const penaltyItem = activeDeceptionItems[hitObstacleIndex];
+                triggerDynamicIsland("💔 ชนขยะตัวหลอก!", true);
+                showEducationalNotification(
+                    `❌ ทิ้งผิดประเภท! เสียหัวใจ 💔`,
+                    `"${penaltyItem.details.emoji} ${penaltyItem.details.name}" ไม่ใช่ขยะรีไซเคิล ระวังให้มากกว่านี้!`
+                );
+
+                // Penalty: Lose a couple trailing segments
+                if (snake.length > 3) {
+                    snake.pop();
+                    snake.pop();
+                } else {
+                    snake.pop();
+                }
+
+                if (lives <= 0) {
+                    endGame();
+                    return;
+                }
+
+                // Re-spawn new wave
+                spawnNewSetOfItems();
+            } else {
+                // No item eaten: remove trailing tail segment to simulate normal movement
+                snake.pop();
+            }
+
+            updateHUD();
+            drawFrame();
+        }
+
+        function processHitDamage(reasonText) {
+            sound.playWrong();
+            lives--;
+            triggerDynamicIsland("💥 เสียพลังชีวิต!", true);
+            showEducationalNotification(`💥 พลาดท่า! เสียหัวใจ 💔`, reasonText);
+            updateHUD();
+
+            if (lives <= 0) {
+                endGame();
+            } else {
+                // Reset player safely to mid point
+                snake = [
+                    { x: 8, y: 9 },
+                    { x: 7, y: 9 },
+                    { x: 6, y: 9 }
+                ];
+                snakeDirection = 'RIGHT';
+                nextDirection = 'RIGHT';
+                spawnNewSetOfItems();
+            }
+        }
+
+        // Terminate gameplay interval and display Game Over summary
+        function endGame() {
+            if (gameIntervalId) clearInterval(gameIntervalId);
+            sound.playGameOver();
+
+            if (score > highScore) {
+                highScore = score;
+                localStorage.setItem('iphone_eco_highscore', highScore);
+                updateStatsUI();
+            }
+
+            // Fill breakdown panel
+            let breakdownHTML = `
+                <div class="bg-blue-500/10 p-2 rounded-xl flex items-center justify-between border border-blue-500/20">
+                    <span>🍾 ขวดพลาสติก:</span>
+                    <span class="font-bold text-blue-400">${currentRunRecycleStats.bottle} ชิ้น</span>
+                </div>
+                <div class="bg-blue-500/10 p-2 rounded-xl flex items-center justify-between border border-blue-500/20">
+                    <span>🥫 กระป๋องน้ำ:</span>
+                    <span class="font-bold text-blue-400">${currentRunRecycleStats.can} ชิ้น</span>
+                </div>
+                <div class="bg-blue-500/10 p-2 rounded-xl flex items-center justify-between border border-blue-500/20">
+                    <span>📦 กล่องกระดาษ:</span>
+                    <span class="font-bold text-blue-400">${currentRunRecycleStats.box} ชิ้น</span>
+                </div>
+                <div class="bg-blue-500/10 p-2 rounded-xl flex items-center justify-between border border-blue-500/20">
+                    <span>🥛 ขวดแก้ว:</span>
+                    <span class="font-bold text-blue-400">${currentRunRecycleStats.glass} ชิ้น</span>
+                </div>
+            `;
+
+            gameoverRecycleBreakdown.innerHTML = breakdownHTML;
+            gameoverScore.innerText = score;
+            gameoverHighScore.innerText = highScore;
+
+            screenGame.style.display = 'none';
+            screenGameOver.style.display = 'flex';
+        }
+
+        function updateHUD() {
+            gameScoreDisplay.innerText = score;
+            
+            let heartIcons = '';
+            for (let i = 0; i < 3; i++) {
+                heartIcons += (i < lives) ? '❤️' : '🖤';
+            }
+            gameLivesDisplay.innerText = heartIcons;
+        }
+
+        let toastTimeoutId = null;
+        function showEducationalNotification(title, description) {
+            toastTitle.innerText = title;
+            toastDesc.innerText = description;
+            toastEl.style.display = 'flex';
+
+            if (toastTimeoutId) clearTimeout(toastTimeoutId);
+            toastTimeoutId = setTimeout(() => {
+                toastEl.style.display = 'none';
+            }, 3000);
+        }
+
+        // Main Screen Graphic Renderer
+        function drawFrame() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // 1. DRAW CORRECT TARGET (RECYCLABLE) - WITH RADIANT BLUE HIGHLIGHTS
+            if (activeRecyclableItem) {
+                const px = activeRecyclableItem.x * gridPixelSize;
+                const py = activeRecyclableItem.y * gridPixelSize;
+
+                // Draw gorgeous neon-blue pulse halo background
+                ctx.fillStyle = 'rgba(59, 130, 246, 0.2)';
+                ctx.beginPath();
+                ctx.arc(px + gridPixelSize/2, py + gridPixelSize/2, gridPixelSize * 0.9, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Outer animated ring glow
+                ctx.strokeStyle = 'rgba(59, 130, 246, 0.6)';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                // Draw central item emoji
+                ctx.font = '15px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(activeRecyclableItem.details.emoji, px + gridPixelSize/2, py + gridPixelSize/2 + 0.5);
+            }
+
+            // 2. DRAW ACTIVE DECEPTIONS (OBSTACLES) - SEMI-TRANSPARENT WITH LIGHT RED/ORANGE WARN
+            activeDeceptionItems.forEach(obstacle => {
+                const px = obstacle.x * gridPixelSize;
+                const py = obstacle.y * gridPixelSize;
+
+                // Danger indicator ring
+                ctx.fillStyle = 'rgba(239, 68, 68, 0.08)';
+                ctx.beginPath();
+                ctx.arc(px + gridPixelSize/2, py + gridPixelSize/2, gridPixelSize * 0.75, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Emoji
+                ctx.font = '14px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(obstacle.details.emoji, px + gridPixelSize/2, py + gridPixelSize/2 + 0.5);
+            });
+
+            // 3. DRAW HERO & COLLECTION CARAVAN TRAIN
+            snake.forEach((segment, index) => {
+                const px = segment.x * gridPixelSize;
+                const py = segment.y * gridPixelSize;
+                const isHead = (index === 0);
+
+                if (characterType === 'kid') {
+                    // Eco Kid Hero Art
+                    if (isHead) {
+                        ctx.font = '16px sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText('👦', px + gridPixelSize/2, py + gridPixelSize/2 + 0.5);
+                    } else {
+                        // Tail represents a trail of recycling carts
+                        ctx.font = '12px sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText('🔵', px + gridPixelSize/2, py + gridPixelSize/2 + 0.5);
+                    }
+                } else {
+                    // Modern Snake Hero Art (Cyberpunk neon green/teal)
+                    if (isHead) {
+                        ctx.fillStyle = '#10b981';
+                        ctx.beginPath();
+                        ctx.arc(px + gridPixelSize/2, py + gridPixelSize/2, gridPixelSize/2, 0, 2*Math.PI);
+                        ctx.fill();
+
+                        // Tiny details inside head (eyes)
+                        ctx.fillStyle = '#020617';
+                        ctx.fillRect(px + 4, py + 6, 2, 2);
+                        ctx.fillRect(px + 12, py + 6, 2, 2);
+                    } else {
+                        // Smooth modern gradient capsule body segment
+                        ctx.fillStyle = '#14b8a6';
+                        ctx.beginPath();
+                        ctx.arc(px + gridPixelSize/2, py + gridPixelSize/2, gridPixelSize/2.8, 0, 2*Math.PI);
+                        ctx.fill();
+                    }
+                }
+            });
+        }
+
+        function loadStatsFromStorage() {
+            const savedHighScore = localStorage.getItem('iphone_eco_highscore');
+            if (savedHighScore) {
+                highScore = parseInt(savedHighScore);
+            }
+
+            const savedStats = localStorage.getItem('iphone_eco_stats_v2');
+            if (savedStats) {
+                accumulatedRecycleStats = JSON.parse(savedStats);
+            }
+        }
+
+        function saveStatsToStorage() {
+            localStorage.setItem('iphone_eco_stats_v2', JSON.stringify(accumulatedRecycleStats));
+        }
+
+        function updateStatsUI() {
+            bestScoreDisplay.innerText = highScore;
+            accBottleEl.innerText = accumulatedRecycleStats.bottle;
+            accCanEl.innerText = accumulatedRecycleStats.can;
+            accBoxEl.innerText = accumulatedRecycleStats.box;
+            accGlassEl.innerText = accumulatedRecycleStats.glass;
+        }
+
+        function resetAccumulatedStats() {
+            sound.playClick();
+            highScore = 0;
+            accumulatedRecycleStats = { bottle: 0, can: 0, box: 0, glass: 0 };
+            localStorage.removeItem('iphone_eco_highscore');
+            localStorage.removeItem('iphone_eco_stats_v2');
+            updateStatsUI();
+            triggerDynamicIsland("🧹 ล้างข้อมูลสำเร็จ!", true);
+        }
+
+        function showNextFact() {
+            sound.playClick();
+            currentFactIndex = (currentFactIndex + 1) % ECO_FACTS.length;
+            ecoFactText.innerText = `"${ECO_FACTS[currentFactIndex]}"`;
+        }
+    </script>
+</body>
+</html>
